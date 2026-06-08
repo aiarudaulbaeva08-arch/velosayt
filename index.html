@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bike Market</title>
+
+<style>
+body{
+margin:0;
+font-family: Arial, sans-serif;
+background:#f6f6f6;
+color:#111;
+}
+
+header{
+padding:20px;
+background:white;
+border-bottom:1px solid #ddd;
+font-size:20px;
+font-weight:bold;
+}
+
+.container{
+max-width:900px;
+margin:20px auto;
+padding:10px;
+}
+
+.card{
+background:white;
+padding:15px;
+margin-bottom:15px;
+border-radius:10px;
+box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+
+input, textarea{
+width:100%;
+padding:10px;
+margin-top:8px;
+margin-bottom:10px;
+border:1px solid #ddd;
+border-radius:8px;
+}
+
+button{
+padding:10px 15px;
+border:none;
+background:black;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+
+img{
+max-width:100%;
+border-radius:10px;
+margin-top:10px;
+}
+
+.admin{
+background:#fff7d6;
+padding:15px;
+border-radius:10px;
+margin-bottom:20px;
+border:1px solid #eee0a3;
+}
+</style>
+</head>
+
+<body>
+
+<header>Bike Market 🚲</header>
+
+<div class="container">
+
+<!-- ADMIN PANEL -->
+<div class="admin">
+<h3>Добавить объявление (только ты)</h3>
+
+<input id="title" placeholder="Название велосипеда">
+<input id="price" placeholder="Цена (например 120 000 тг)">
+<textarea id="desc" placeholder="Описание"></textarea>
+<input id="img" placeholder="Ссылка на фото">
+
+<button onclick="addAd()">Опубликовать</button>
+</div>
+
+<!-- ADS LIST -->
+<div id="list"></div>
+
+</div>
+
+<script>
+function loadAds(){
+let ads = JSON.parse(localStorage.getItem("ads") || "[]");
+let list = document.getElementById("list");
+list.innerHTML = "";
+
+ads.forEach(ad => {
+let div = document.createElement("div");
+div.className = "card";
+
+div.innerHTML = `
+<h3>${ad.title}</h3>
+<strong>${ad.price}</strong>
+<p>${ad.desc}</p>
+${ad.img ? `<img src="${ad.img}">` : ""}
+`;
+
+list.appendChild(div);
+});
+}
+
+function addAd(){
+let title = document.getElementById("title").value;
+let price = document.getElementById("price").value;
+let desc = document.getElementById("desc").value;
+let img = document.getElementById("img").value;
+
+let ads = JSON.parse(localStorage.getItem("ads") || "[]");
+
+ads.unshift({title, price, desc, img});
+
+localStorage.setItem("ads", JSON.stringify(ads));
+
+loadAds();
+}
+
+loadAds();
+</script>
+
+</body>
+</html>
